@@ -1,0 +1,44 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061923;color:#efffff;font-family:system-ui,Arial,sans-serif}canvas{position:fixed;inset:0;display:block;z-index:0}#app{position:relative;width:100%;height:100%;z-index:1;pointer-events:none}.hud,.meters,.tools,.actions,#message,.modal,#toast,footer{pointer-events:auto}.hud{position:absolute;top:env(safe-area-inset-top,8px);left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #b7e6e744;border-radius:14px;background:#071e29c9;backdrop-filter:blur(10px)}.brand{font-size:13px}.brand small{display:block;color:#a6cbd1;font-size:10px;margin:2px 0 0 22px}.stats{display:flex;gap:11px;font-size:12px}.meters{position:absolute;top:78px;left:12px;display:grid;gap:4px;font-size:9px;color:#d9f2ef}.meters label{display:flex;gap:7px;align-items:center}progress{width:82px;height:7px;accent-color:#38d8ae}.tools{position:absolute;top:130px;display:grid;gap:7px}.tools.right{right:10px}.tools.left{left:10px}button{border:1px solid #a6d9d9a0;background:#082a37df;color:#f0ffff;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700;backdrop-filter:blur(8px);touch-action:manipulation}button:disabled{opacity:.4}.primary{min-width:125px;background:linear-gradient(135deg,#00a98a,#0877a4);border:0;font-size:15px;letter-spacing:1px}.actions{position:absolute;bottom:calc(29px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:12px}#message{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);padding:8px 14px;border:1px solid #b7e6e744;border-radius:20px;background:#061c28db;font-size:12px;white-space:nowrap;max-width:94%;text-align:center}footer{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#b6d3d7;font-size:9px;opacity:.85}.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,460px);max-height:68vh;overflow:auto;padding:14px;border:1px solid #8bd4d888;border-radius:18px;background:#071d28f5;box-shadow:0 18px 70px #000a}.modalHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.fishRow{display:flex;justify-content:space-between;gap:10px;padding:9px 3px;border-bottom:1px solid #ffffff1b;font-size:12px}.fishRow small{display:block;color:#a6c9ce}.rarity{color:#ffd17a}.shopRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff1a;font-size:12px}.shopRow button{padding:7px 9px}#toast{position:absolute;top:26%;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:20px;background:#08715e;color:#fff;font-size:12px;opacity:0;transition:opacity .2s}#toast.show{opacity:1}#radar{width:70px;height:70px;border:1px solid #8ad1d4a0;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#145b5c99 1px,transparent 2px),#092a3799;background-size:12px 12px}#radar small{font-size:8px}.radarPing{position:absolute;left:55%;top:33%;width:6px;height:6px;background:#ffdc83;border-radius:50%;box-shadow:0 0 9px #ffe28b}#loading{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;letter-spacing:2px;background:radial-gradient(circle at 50% 40%,#17515d,#04131c 72%)}#loadStatus{font-size:11px;color:#a9d5da;letter-spacing:0}.spinner{width:38px;height:38px;border:3px solid #ffffff30;border-top-color:#55e0bd;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#webglError{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:30px;background:#071d28;color:#fff}@media(min-width:800px){.hud{left:22px;right:22px}.tools{top:150px}.meters{top:88px}.actions{bottom:35px}}
+
+#modal h3{font-size:13px;color:#9ee8d8;margin:16px 0 6px}#modal progress{accent-color:#37d9ae}button:active{transform:translateY(1px) scale(.98)}@media(max-width:430px){.stats{gap:7px;font-size:10px}.brand{font-size:11px}.tools button{padding:8px 9px;font-size:10px}#radar{width:58px;height:58px}.meters{top:74px}#message{font-size:10px;white-space:normal;width:max-content;max-width:92%}.modal{max-height:74vh}}
+
+/* Ambient vignette: lightweight post-look that stays inexpensive on mobile. */
+#app::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 48%,rgba(2,15,22,.24) 100%);mix-blend-mode:multiply}
+#message,.actions button,.tools button{box-shadow:0 4px 18px rgba(3,22,29,.22),0 0 12px rgba(85,205,224,.08)}
+
+
+/* Polished fish encyclopedia: responsive photo cards with crisp JPG artwork. */
+#modal{border-color:rgba(122,225,226,.42);background:linear-gradient(160deg,rgba(7,29,40,.98),rgba(4,19,29,.98));}
+.collectionHero{position:relative;height:112px;overflow:hidden;border-radius:13px;margin:0 0 12px;border:1px solid #8bd4d866}
+.collectionHero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.06)}
+.collectionHero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,17,27,.78),rgba(2,17,27,.08))}
+.collectionHero span{position:absolute;z-index:1;left:12px;bottom:12px;font-size:11px;font-weight:900;letter-spacing:1.2px;text-shadow:0 2px 8px #001}
+.fishGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.fishCard{min-width:0;position:relative;overflow:hidden;border:1px solid #a5dfe52b;border-radius:12px;background:linear-gradient(145deg,#174052cc,#092431f2);box-shadow:0 5px 16px #0003}
+.fishCard img{display:block;width:100%;height:94px;object-fit:cover;background:#153746}
+.fishInfo{padding:7px 8px 9px;min-width:0}
+.fishInfo b{display:block;font-size:12px;color:#efffff}
+.fishInfo small{display:block;color:#a9cbd1;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.fishCount{position:absolute;right:6px;top:6px;padding:4px 7px;border-radius:20px;background:#061c28dc;color:#ffe19a;font-size:10px;font-weight:800}
+#modalContent>p{font-size:11px;color:#a9cbd1;line-height:1.5}
+@media(min-width:520px){.fishGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fishCard img{height:112px}}
+@media(max-width:360px){.fishGrid{gap:6px}.fishCard img{height:78px}.fishInfo{padding:6px}.fishInfo b{font-size:11px}}
+
+
+/* Ultimate Edition additions */
+.cashStat{display:inline-flex;align-items:center;gap:5px}
+.cashIcon{display:inline-grid;place-items:center;width:27px;height:18px;border-radius:4px;border:1px solid #ffd1a0;color:#7e2335;background:linear-gradient(110deg,#f7a5a9,#f5d2a1 55%,#e98b9d);font-size:8px;font-weight:1000;box-shadow:0 1px 5px #0008;transform:rotate(-4deg)}
+#catchBanner{pointer-events:auto;position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,360px);padding:17px 16px 14px;border:1px solid #9ce8dc99;border-radius:22px;background:linear-gradient(155deg,#082b39f5,#061923f7);box-shadow:0 18px 65px #000b;text-align:center;backdrop-filter:blur(14px);animation:catchPop .42s cubic-bezier(.2,1.5,.4,1)}
+#catchBanner[hidden]{display:none}
+.catchTop{font-size:12px;letter-spacing:1.4px;color:#ffe39b;font-weight:1000}
+#catchFishViewport{height:90px;margin:5px auto 0;position:relative}
+#catchFishViewport:before{content:"🐟";font-size:62px;display:block;filter:drop-shadow(0 8px 8px #0008);animation:fishCelebrate .8s ease-in-out infinite alternate}
+#catchDetails{display:grid;gap:3px;margin:2px 0 12px}
+#catchDetails b{font-size:21px;color:#fff}
+#catchDetails span{font-size:10px;color:#9dc6cd}
+#catchDetails strong{font-size:15px;color:#b8f6e5}
+#catchDetails em{font-style:normal;font-size:14px;font-weight:900;color:#ffd27b}
+#catchClose{width:100%;background:linear-gradient(120deg,#0aa982,#087a9b);border:0}
+@keyframes catchPop{from{opacity:0;transform:translate(-50%,-42%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes fishCelebrate{from{transform:translateY(5px) rotate(-9deg) scale(.95)}to{transform:translateY(-8px) rotate(9deg) scale(1.08)}}
+@media(max-width:430px){#catchBanner{width:min(90vw,340px);padding:14px}}

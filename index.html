@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08232c">
+<title>Nusantara Fishing 3D</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="loading"><div class="spinner"></div><strong>NUSANTARA FISHING 3D</strong><span id="loadStatus">Memuat dunia...</span></div>
+<div id="webglError" hidden>Browser ini tidak mendukung WebGL. Aktifkan akselerasi hardware atau gunakan browser yang lebih baru.</div>
+<div id="app" hidden>
+<header class="hud">
+  <div class="brand">🎣 <b>NUSANTARA FISHING</b><small id="environment">Cerah · Siang</small></div>
+  <div class="stats"><span>Lv <b id="level">1</b></span><span class="cashStat"><span class="cashIcon">100</span> <b id="money">100</b></span><span>🐟 <b id="caughtCount">0</b></span></div>
+</header>
+<div class="meters">
+  <label>STAMINA <progress id="stamina" max="100" value="100"></progress></label>
+  <label>XP <progress id="xp" max="100" value="0"></progress></label>
+</div>
+<nav class="tools right">
+  <button id="collectionBtn">📖 Koleksi</button><button id="shopBtn">🛒 Toko</button>
+  <button id="questBtn">🏅 Misi</button><button id="zoneBtn">🗺️ Area</button><button id="pauseBtn">Ⅱ</button>
+</nav>
+<nav class="tools left">
+  <div id="radar"><span class="radarPing"></span><small>RADAR</small></div>
+  <button id="weatherBtn">☀️ Cuaca</button><button id="timeBtn">🕒 Waktu</button>
+  <button id="qualityBtn">⚙️ Medium</button><button id="photoBtn">📷 Foto</button>
+</nav>
+<div id="message">Tekan CAST untuk melempar umpan.</div>
+<div id="catchBanner" hidden><div class="catchTop">✨ IKAN BERHASIL DIDAPAT! ✨</div><div id="catchFishViewport"></div><div id="catchDetails"></div><button id="catchClose">LANJUT MEMANCING</button></div>
+<div class="actions"><button id="castBtn" class="primary">CAST</button><button id="reelBtn" disabled>REEL</button></div>
+<div id="modal" class="modal" hidden><div class="modalHead"><b id="modalTitle">Koleksi ikan</b><button id="closeModal">✕</button></div><div id="modalContent"></div></div>
+<div id="toast" role="status"></div>
+<footer>Geser untuk memutar kamera · CAST untuk melempar · REEL saat pelampung bergerak</footer>
+</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
